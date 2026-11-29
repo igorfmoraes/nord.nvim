@@ -22,25 +22,26 @@ local dark_colors = {
 }
 
 local light_colors = {
-	nord0_gui = named_colors.white, -- nord0 in palette
-	nord1_gui = named_colors.darker_white, -- nord1 in palette
-	nord2_gui = named_colors.darkest_white, -- nord2 in palette
-	nord3_gui = named_colors.light_gray, -- nord3 in palette
-	nord3_gui_bright = named_colors.light_gray_bright, -- out of palette
-	nord4_gui = named_colors.gray, -- nord4 in palette
-	nord5_gui = named_colors.dark_gray, -- nord5 in palette
-	nord6_gui = named_colors.black, -- nord6 in palette
+    nord0_gui = named_colors.white, -- nord0 in palette
+    nord1_gui = named_colors.darker_white, -- nord1 in palette
+    nord2_gui = named_colors.darkest_white, -- nord2 in palette
+    nord3_gui = named_colors.light_gray, -- nord3 in palette
+    nord3_gui_bright = named_colors.light_gray_bright, -- out of palette
+    nord4_gui = named_colors.gray, -- nord4 in palette
+    nord5_gui = named_colors.dark_gray, -- nord5 in palette
+    nord6_gui = named_colors.black, -- nord6 in palette
 
-	-- Same colors across light and dark from here down...
-	nord7_gui = named_colors.teal, -- nord7 in palette
-	nord8_gui = named_colors.off_blue, -- nord8 in palette
-	nord9_gui = named_colors.glacier, -- nord9 in palette
-	nord10_gui = named_colors.blue, -- nord10 in palette
-	nord11_gui = named_colors.red, -- nord11 in palette
-	nord12_gui = named_colors.orange, -- nord12 in palette
-	nord13_gui = named_colors.yellow, -- nord13 in palette
-	nord14_gui = named_colors.green, -- nord14 in palette
-	nord15_gui = named_colors.purple, -- nord15 in palette
+
+	-- Accents tuned for light backgrounds (target ~3.2-4:1 on #ECEFF4)
+	nord7_gui = "#2A8E8C", -- teal
+	nord8_gui = "#289FCC", -- cyan-blue (functions, punctuation)
+	nord9_gui = "#3F78B5", -- blue (keywords, types)
+	nord10_gui = named_colors.blue, -- unchanged: #5E81AC
+	nord11_gui = named_colors.red, -- unchanged: #BF616A
+	nord12_gui = "#BE6A50", -- terracotta (Nord's salmon, darkened)
+	nord13_gui = "#C06A1E", -- orange, replaces yellow
+	nord14_gui = "#509546", -- green (from the VS Code theme)
+	nord15_gui = "#A769BD", -- purple (from the VS Code theme)
 	none = "NONE",
 }
 
