@@ -5,6 +5,66 @@
 
 ![118406380-d78ad580-b649-11eb-945c-5988fa717f39](https://user-images.githubusercontent.com/71196912/128029391-ad55fd41-d5f9-43bd-a795-c11b562f9d6d.jpg)
 
+## About this fork: improved light mode
+
+This is a fork of [shaunsingh/nord.nvim](https://github.com/shaunsingh/nord.nvim). The only functional change is to
+the light theme palette in `lua/nord/colors.lua`.
+
+**Problem:** upstream light mode swaps only the background and foreground slots (`nord0`–`nord6`). The accent slots
+(`nord7`–`nord15`) keep the dark-mode pastel values, so syntax colors have very low contrast against the light
+background (`#ECEFF4`). Yellow is the worst case, at about 1.35:1.
+
+**Change:** the accent slots in `light_colors` now use darker, more saturated values, with the
+[Nord Light VS Code theme](https://github.com/huytd/vscode-nord-light) as the visual reference. Yellow (`nord13`) is
+replaced by orange, which keeps the warm hue but is readable on a light background. Dark mode is unchanged.
+
+**Before** (upstream light mode):
+
+![Upstream light mode, low contrast](assets/light-mode-before.png)
+
+**After** (this fork):
+
+![Light mode with improved contrast](assets/light-mode-improved.png)
+
+| Slot   | Used for (examples)                            | Upstream  | This fork | Contrast before → after |
+| ------ | ---------------------------------------------- | --------- | --------- | ----------------------- |
+| nord7  | teal                                           | `#8FBCBB` | `#2A8E8C` | 1.81 → 3.41             |
+| nord8  | cyan (functions, punctuation)                  | `#88C0D0` | `#289FCC` | 1.74 → 2.63             |
+| nord9  | blue (keywords, types)                         | `#81A1C1` | `#3F78B5` | 2.34 → 3.99             |
+| nord10 | blue                                           | `#5E81AC` | unchanged | 3.50                    |
+| nord11 | red                                            | `#BF616A` | unchanged | 3.55                    |
+| nord12 | salmon / terracotta                            | `#D08770` | `#BE6A50` | 2.47 → 3.39             |
+| nord13 | yellow → orange (constants, special chars)     | `#EBCB8B` | `#C06A1E` | 1.35 → 3.42             |
+| nord14 | green (strings)                                | `#A3BE8C` | `#509546` | 1.77 → 3.18             |
+| nord15 | purple                                         | `#B48EAD` | `#A769BD` | 2.46 → 3.37             |
+
+Contrast is the WCAG ratio against `#ECEFF4`. Most accents now sit around 3.2–4:1, which is a deliberate trade-off
+between legibility and the softer look of the Nord palette. They do not reach the 4.5:1 level recommended for body
+text, and `nord8` is below 3:1.
+
+### Using the light theme
+
+Set the background before loading the colorscheme. The palette is selected when `nord.colors` is first loaded, so
+changing `background` afterwards in the same session is not expected to switch palettes (not tested).
+
+```lua
+vim.o.background = "light"
+vim.cmd[[colorscheme nord]]
+```
+
+To install the fork instead of upstream, replace the repository name in your plugin manager, for example with
+[lazy.nvim](https://github.com/folke/lazy.nvim):
+
+```lua
+{ "YOUR_GITHUB_USER/nord.nvim" }
+```
+
+### Known limitations
+
+Only `lua/nord/colors.lua` was changed. Some highlight groups outside the syntax colors still use fixed dark values
+in light mode, for example `Headline1`–`Headline6` in `lua/nord/theme.lua` and `buffer_bg_visible` in the
+bufferline defaults (`#2A2F3A`).
+
 ## Features
 
 Nord.nvim is meant to be a modern colorscheme written in lua for NeoVim that supports a lot of the new features
