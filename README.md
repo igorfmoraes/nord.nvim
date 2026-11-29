@@ -56,7 +56,7 @@ To install the fork instead of upstream, replace the repository name in your plu
 [lazy.nvim](https://github.com/folke/lazy.nvim):
 
 ```lua
-{ "YOUR_GITHUB_USER/nord.nvim" }
+{ "igorfmoraes/nord.nvim" }
 ```
 
 ### Known limitations
